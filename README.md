@@ -81,13 +81,13 @@ python build_docs_pdf.py
 
 ## 3. Logical Verification Summary (10/10 Passed via Prolog)
 
-1. **Stress Relief Pillar (Sarah Miller):** Recommends *Clair de Lune (Debussy)* (64 BPM, Energy 0.18, Score 90.3, Conf 0.94).
-2. **Intense Workout Pillar (Alex Chen):** Recommends *Subterranean Stamina Loop* (140 BPM, Energy 0.92, Score 88.4, Conf 0.96).
-3. **Study Lyric-Free Pillar (Marco Rossi):** Recommends *Analog Cassette Memory* (80 BPM, Instrumental 0.86, Score 91.1, Conf 0.96).
-4. **Pre-Sleep Pillar (David Becker):** Recommends *Delta Wave Binaural Serenade* (55 BPM, Energy 0.08, Score 89.9, Conf 0.93).
-5. **Post-Workout Recovery (Elena Rostova):** Recommends *Nordic Dawn Acoustic Solitude* (82 BPM, Energy 0.36, Score 88.5, Conf 0.90).
-6. **Active Commute Vitality (Clara Dupont):** Recommends *Steady Stride Metropolitan* (108 BPM, Valence 0.68, Score 86.9, Conf 0.90).
+1. **Stress Relief Pillar (Sarah Miller):** Recommends *Clair de Lune (Debussy)* (64 BPM, Energy 0.18, Score 91.5, Conf 0.94).
+2. **Intense Workout Pillar (Alex Chen):** Recommends *Subterranean Stamina Loop* (140 BPM, Energy 0.92, Score 89.5, Conf 0.96).
+3. **Study Lyric-Free Pillar (Marco Rossi):** Recommends *Analog Cassette Memory* (80 BPM, Instrumental 0.86, Score 92.2, Conf 0.90).
+4. **Pre-Sleep Pillar (David Becker):** Recommends *Delta Wave Binaural Serenade* (55 BPM, Energy 0.08, Score 91.2, Conf 0.93).
+5. **Post-Workout Recovery (Elena Rostova):** Recommends *Nordic Dawn Acoustic Solitude* (82 BPM, Energy 0.36, Score 85.3, Conf 0.90).
+6. **Active Commute Vitality (Clara Dupont):** Recommends *Steady Stride Metropolitan* (108 BPM, Valence 0.68, Score 88.4, Conf 0.90).
 7. **Gradual Calm Playlist:** 3-step downward tempo curve `105 BPM -> 92 BPM -> 55 BPM`.
 8. **Safety Barrier (Negative Test):** Blocks `adrenaline_rush_rock` (150 BPM) for stressed Sarah.
 9. **Study Barrier (Negative Test):** Blocks `euphoric_run_anthem` (vocal pop) for studying Marco.
-10. **Preference & Proof Tree:** Preferred genre affinity yields strictly higher utility (`90.3 > 70.5`) with a non-empty verifiable Proof Tree.
+10. **Preference & Proof Tree:** Preferred genre affinity yields strictly higher utility (`91.5 > 71.7`) with a non-empty verifiable Proof Tree.

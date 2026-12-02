@@ -336,10 +336,12 @@ calculate_utility(TrackId, UserId, RuleConf, FinalScore) :-
     ( ideal_target_bpm(Goal, TargetBPM) -> true ; TargetBPM = 80.0 ),
     S_bio is max(0.0, 1.0 - (abs(BPM - TargetBPM) / 60.0)),
 
-    % 2. S_mood: Goal-aligned affective/acoustic match
-    mood_score(Goal, Valence, Energy, Instrumentalness, S_mood),
+    % 2. S_mood: Goal-aligned affective/acoustic match + semantic track_tag/2 support
+    mood_score(Goal, Valence, Energy, Instrumentalness, BaseMood),
+    ( (goal_tag(Goal, Tag), track_tag(TrackId, Tag)) -> TagMatch = 1.0 ; TagMatch = 0.0 ),
+    S_mood is (0.85 * BaseMood) + (0.15 * TagMatch),
 
-    % 3. S_pref: Direct genre match (1.0) or semantic family similarity (0.5)
+    % 3. S_pref: Direct genre match (1.0), direct sibling (0.6), or higher family (0.3)
     genre_similarity(Genre, PreferredGenres, S_pref),
 
     BaseUtility is 100.0 * ((0.50 * S_bio) + (0.30 * S_mood) + (0.20 * S_pref)),
@@ -357,10 +359,15 @@ mood_score(_, Valence, _, Instrumentalness, Score) :-
 genre_similarity(Genre, PreferredGenres, 1.0) :-
     in_list(Genre, PreferredGenres),
     !.
-genre_similarity(Genre, PreferredGenres, 0.5) :-
+genre_similarity(Genre, PreferredGenres, 0.6) :-
     is_a(Genre, Family),
     in_list(Pref, PreferredGenres),
     is_a(Pref, Family),
+    !.
+genre_similarity(Genre, PreferredGenres, 0.3) :-
+    ancestor_class(Genre, Ancestor),
+    in_list(Pref, PreferredGenres),
+    ancestor_class(Pref, Ancestor),
     !.
 genre_similarity(_, _, 0.0).
 

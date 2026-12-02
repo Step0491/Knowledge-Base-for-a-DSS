@@ -38,6 +38,16 @@ is_a(sleep_preparation, pre_sleep_context).
 is_a(post_workout_recovery, recovery_context).
 is_a(active_commute, commute_context).
 
+% Activity/Goal to Semantic Track Tag Mapping (links user goal to track_tag/2)
+goal_tag(stress_downregulation, stress_reduction).
+goal_tag(stress_downregulation, relaxing).
+goal_tag(cardio_peak_performance, cardio_peak_performance).
+goal_tag(cardio_peak_performance, cadence_lock).
+goal_tag(deep_focus_flow, deep_focus).
+goal_tag(sleep_induction, sleep_induction).
+goal_tag(post_workout_recovery, post_workout_recovery).
+goal_tag(active_commute_energizer, active_commute).
+
 % -------------------------------------------------------------------------
 % 2. ASKABLE USER QUESTIONS (Used interactively if Working Memory lacks info)
 % -------------------------------------------------------------------------
@@ -122,7 +132,7 @@ rule(r_unsafe_fast_beat,
 
 rule(r_unsafe_high_energy,
     unsafe_high_energy(TrackId, UserId),
-    and([user_exhausted(UserId), energy_above_half(TrackId)]),
+    and([energy_above_half(TrackId), user_exhausted(UserId)]),
     1.0,
     'Safety block: high-energy tracks (>0.50) are avoided during severe exhaustion').
 

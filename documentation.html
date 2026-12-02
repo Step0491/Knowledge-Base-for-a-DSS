@@ -235,8 +235,8 @@ Compatible candidates are ranked by combining physiological tempo proximity, goa
 </div>
 <ul>
     <li><code>S<sub>bio</sub>(t, u) = max(0, 1 - |BPM(t) - TargetBPM(u)| / 60)</code>, with target BPMs: 65 (stress relief), 145 (cardio workout), 80 (study focus / recovery), 55 (pre-sleep), 110 (active commute).</li>
-    <li><code>S<sub>mood</sub>(t, u)</code>: <code>0.50&middot;Valence + 0.50&middot;Energy</code> for cardio, <code>0.70&middot;Valence + 0.30&middot;Energy</code> for commute, and <code>0.60&middot;Instrumentalness + 0.40&middot;Valence</code> for calm/study/sleep goals.</li>
-    <li><code>S<sub>pref</sub>(t, u)</code>: <code>1.0</code> for an exact preferred genre match, <code>0.5</code> when sharing the same <code>is_a/2</code> family, and <code>0.0</code> otherwise.</li>
+    <li><code>S<sub>mood</sub>(t, u) = 0.85 &middot; BaseMood + 0.15 &middot; TagMatch</code>, where <code>BaseMood</code> is <code>0.50&middot;Valence + 0.50&middot;Energy</code> for cardio, <code>0.70&middot;Valence + 0.30&middot;Energy</code> for commute, and <code>0.60&middot;Instrumentalness + 0.40&middot;Valence</code> for calm/study/sleep goals, and <code>TagMatch &isin; {0, 1}</code> checks semantic alignment via <code>track_tag/2</code> and <code>goal_tag/2</code>.</li>
+    <li><code>S<sub>pref</sub>(t, u)</code>: <code>1.0</code> for an exact preferred genre match, <code>0.6</code> when sharing a direct <code>is_a/2</code> family, <code>0.3</code> when sharing a higher <code>ancestor_class/2</code> family, and <code>0.0</code> otherwise.</li>
 </ul>
 
 <div class="page-break"></div>
@@ -261,42 +261,42 @@ All 10 verification criteria are executed natively inside Prolog (<code>?- run_t
             <td>1</td>
             <td>Stress Relief Pillar</td>
             <td>Sarah Miller (HR 114, Stress 84, <code>high_stress_work</code>)</td>
-            <td><em>Clair de Lune (Debussy)</em> (64 BPM, E:0.18, Score 90.3, Conf 0.94)</td>
+            <td><em>Clair de Lune (Debussy)</em> (64 BPM, E:0.18, Score 91.5, Conf 0.94)</td>
             <td><span class="badge-pass">PASSED</span></td>
         </tr>
         <tr>
             <td>2</td>
             <td>Intense Workout Pillar</td>
             <td>Alex Chen (HR 146, Stress 45, <code>cardio_running</code>)</td>
-            <td><em>Subterranean Stamina Loop</em> (140 BPM, E:0.92, Score 88.4, Conf 0.96)</td>
+            <td><em>Subterranean Stamina Loop</em> (140 BPM, E:0.92, Score 89.5, Conf 0.96)</td>
             <td><span class="badge-pass">PASSED</span></td>
         </tr>
         <tr>
             <td>3</td>
             <td>Study Lyric-Free Pillar</td>
             <td>Marco Rossi (HR 74, Stress 32, <code>deep_focus_study</code>)</td>
-            <td><em>Analog Cassette Memory</em> (80 BPM, Inst:0.86, Score 91.1, Conf 0.96)</td>
+            <td><em>Analog Cassette Memory</em> (80 BPM, Inst:0.86, Score 92.2, Conf 0.90)</td>
             <td><span class="badge-pass">PASSED</span></td>
         </tr>
         <tr>
             <td>4</td>
             <td>Pre-Sleep Pillar</td>
             <td>David Becker (HR 68, Stress 22, <code>sleep_preparation</code>)</td>
-            <td><em>Delta Wave Binaural Serenade</em> (55 BPM, E:0.08, Score 89.9, Conf 0.93)</td>
+            <td><em>Delta Wave Binaural Serenade</em> (55 BPM, E:0.08, Score 91.2, Conf 0.93)</td>
             <td><span class="badge-pass">PASSED</span></td>
         </tr>
         <tr>
             <td>5</td>
             <td>Post-Workout Recovery</td>
             <td>Elena Rostova (HR 122, Stress 48, <code>post_workout_recovery</code>)</td>
-            <td><em>Nordic Dawn Acoustic Solitude</em> (82 BPM, E:0.36, Score 88.5, Conf 0.90)</td>
+            <td><em>Nordic Dawn Acoustic Solitude</em> (82 BPM, E:0.36, Score 85.3, Conf 0.90)</td>
             <td><span class="badge-pass">PASSED</span></td>
         </tr>
         <tr>
             <td>6</td>
             <td>Active Commute Vitality</td>
             <td>Clara Dupont (HR 96, Stress 38, <code>active_commute</code>)</td>
-            <td><em>Steady Stride Metropolitan</em> (108 BPM, Val:0.68, Score 86.9, Conf 0.90)</td>
+            <td><em>Steady Stride Metropolitan</em> (108 BPM, Val:0.68, Score 88.4, Conf 0.90)</td>
             <td><span class="badge-pass">PASSED</span></td>
         </tr>
         <tr>
@@ -324,7 +324,7 @@ All 10 verification criteria are executed natively inside Prolog (<code>?- run_t
             <td>10</td>
             <td>Preference &amp; Proof Tree</td>
             <td>Sarah Miller with vs. without preferred genre list</td>
-            <td>Utility 90.3 &gt; 70.5 + non-empty Proof Tree verified</td>
+            <td>Utility 91.5 &gt; 71.7 + non-empty Proof Tree verified</td>
             <td><span class="badge-pass">PASSED</span></td>
         </tr>
     </tbody>
