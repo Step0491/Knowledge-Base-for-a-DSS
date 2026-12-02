@@ -31,10 +31,10 @@ Knowledge-Base-for-a-DSS/
    - `user(Id, Name, Activity, HeartRate, StressLevel, Goal, PreferredGenres).`
 2. **Decision Rules (`dss_rules.pl`):**
    - `recommendable/2` checks four simple constraints using Prolog's native backward chaining:
-     - `activity_ok/2`: matches tempo and energy to the user's state (`high_stress`, `intense_workout`, `before_sleep`, or `normal_state`).
-     - `study_ok/2`: requires instrumental, steady tracks (`Instrumentalness >= 0.70`, `70 <= BPM <= 95`) when studying.
-     - `safe_for_user/2`: uses negation as failure (`\+`) to block fast or intense tracks when heart rate and stress are high.
-     - `sleep_ok/2`: enforces gentle audio limits (`BPM <= 68`, `Energy <= 0.30`) before sleep.
+     - `activity/2`: matches tempo and energy to the user's state (`high_stress`, `intense_workout`, `before_sleep`, or `normal_state`).
+     - `study/2`: requires instrumental, steady tracks (`Instrumentalness >= 0.70`, `70 <= BPM <= 95`) when studying.
+     - `safe/2`: uses negation as failure (`\+`) to block fast or intense tracks when heart rate and stress are high.
+     - `sleep/2`: enforces gentle audio limits (`BPM <= 68`, `Energy <= 0.30`) before sleep.
    - `track_score/3` ranks compatible tracks from `0` to `100` combining tempo closeness (`50`), preferred genre match (`25`), and audio mood/instrumentalness (`25`).
    - `calm_playlist/2` builds a 3-step playlist (`entry -> bridge -> target`) with decreasing BPM for stressed users.
 

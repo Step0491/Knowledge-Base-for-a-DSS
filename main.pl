@@ -127,11 +127,11 @@ run_tests :-
     format('  [+] Test 7 (Gradual Calm Playlist): PASSED (~0f -> ~0f -> ~0f BPM)~n', [PB1, PB2, PB3]),
 
     % 8. Safety negative test (rock track blocked for stressed Sarah)
-    \+ safe_for_user(adrenaline_rush_rock, user_sarah),
+    \+ safe(adrenaline_rush_rock, user_sarah),
     format('  [+] Test 8 (Safety Barrier - Sarah + Rock Blocked): PASSED~n'),
 
     % 9. Study negative test (vocal pop track blocked for Marco)
-    \+ study_ok(euphoric_run_anthem, user_marco),
+    \+ study(euphoric_run_anthem, user_marco),
     format('  [+] Test 9 (Study Barrier - Marco + Vocal Pop Blocked): PASSED~n'),
 
     % 10. Genre preference increases score

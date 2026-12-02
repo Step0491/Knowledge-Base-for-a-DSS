@@ -12,55 +12,55 @@
 % A track is recommendable if it satisfies all four constraints:
 % activity pace, study focus, safety limits, and pre-sleep rules.
 recommendable(TrackId, UserId) :-
-    activity_ok(TrackId, UserId),
-    study_ok(TrackId, UserId),
-    safe_for_user(TrackId, UserId),
-    sleep_ok(TrackId, UserId).
+    activity(TrackId, UserId),
+    study(TrackId, UserId),
+    safe(TrackId, UserId),
+    sleep(TrackId, UserId).
 
 % -------------------------------------------------------------------------
 % LEVEL 1: FOUR DECISION CONSTRAINTS
 % -------------------------------------------------------------------------
 
 % 1. Activity and Biometric Pace Match
-activity_ok(TrackId, UserId) :-
+activity(TrackId, UserId) :-
     high_stress(UserId),
     !,
     calm_track(TrackId).
 
-activity_ok(TrackId, UserId) :-
+activity(TrackId, UserId) :-
     intense_workout(UserId),
     !,
     workout_track(TrackId).
 
-activity_ok(TrackId, UserId) :-
+activity(TrackId, UserId) :-
     before_sleep(UserId),
     !,
     sleep_track(TrackId).
 
-activity_ok(TrackId, UserId) :-
+activity(TrackId, UserId) :-
     normal_state(UserId),
     balanced_track(TrackId).
 
 % 2. Study Focus Protection (no lyrics when studying)
-study_ok(TrackId, UserId) :-
+study(TrackId, UserId) :-
     studying(UserId),
     !,
     no_lyrics_track(TrackId).
 
-study_ok(_, _).
+study(_, _).
 
 % 3. Safety Checks (Negation as Failure)
-safe_for_user(TrackId, UserId) :-
+safe(TrackId, UserId) :-
     \+ too_fast_when_stressed(TrackId, UserId),
     \+ too_intense_when_tired(TrackId, UserId).
 
 % 4. Pre-Sleep Routine Ceiling
-sleep_ok(TrackId, UserId) :-
+sleep(TrackId, UserId) :-
     before_sleep(UserId),
     !,
     gentle_for_sleep(TrackId).
 
-sleep_ok(_, _).
+sleep(_, _).
 
 % -------------------------------------------------------------------------
 % LEVEL 2: USER STATE RECOGNITION
