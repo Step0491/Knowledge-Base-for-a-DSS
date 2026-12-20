@@ -3,7 +3,7 @@
 **Author:** Stefano Colella (865075)  
 **Course:** Fundamentals of AI (9 CFU) — Master's Degree in Computer Science, University of Bari Aldo Moro
 
-A Pure Prolog Decision Support System that recommends music tracks using all Spotify audio attributes and smartwatch biometrics across four non-redundant filtering layers plus a genre-aware ranking.
+A Pure Prolog Decision Support System that recommends music tracks using all Spotify audio attributes and smartwatch biometrics across four filtering layers plus scoring and ranking.
 
 ---
 
