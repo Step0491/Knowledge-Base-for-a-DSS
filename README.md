@@ -3,7 +3,7 @@
 **Author:** Stefano Colella (865075)  
 **Course:** Fundamentals of AI (9 CFU) — Master's Degree in Computer Science, University of Bari Aldo Moro
 
-A Pure Prolog Decision Support System that recommends suitable music tracks based on Spotify audio attributes and smartwatch telemetry (activity, heart rate, stress level, and user goal).
+A Pure Prolog Decision Support System that recommends suitable music tracks by combining **all** Spotify audio attributes and smartwatch telemetry across 4 distinct, non-redundant decision layers plus a genre-hierarchy ranking.
 
 ---
 
@@ -12,48 +12,55 @@ A Pure Prolog Decision Support System that recommends suitable music tracks base
 ```text
 Knowledge-Base-for-a-DSS/
 ├── data/
-│   ├── spotify_tracks.json        # Raw track dataset (30 tracks)
-│   └── smartwatch_biometrics.json # Raw user profiles (6 users)
-├── knowledge_base.pl              # Prolog facts: track/8 and user/7
-├── dss_rules.pl                   # Prolog rules, safety checks, scoring, playlist
-├── main.pl                        # Queries, demo, custom check, and unit tests
+│   ├── spotify_tracks.json        # Raw track dataset (30 tracks, all audio attributes)
+│   └── smartwatch_biometrics.json # Raw user profiles (6 users, all telemetry fields)
+├── knowledge_base.pl              # genre_family/2, track/12, track_tag/2, user/9
+├── dss_rules.pl                   # 4 non-redundant layers, hierarchy scoring, 3-step playlist
+├── main.pl                        # Startup overview, trace_filter/1, recommend/1, tests
+├── DSS_Project_Documentation.odt  # Editable project documentation (ODT)
 └── DSS_Project_Documentation.pdf  # Project documentation (PDF)
 ```
 
 ---
 
-## Logic Overview
+## The 4 Non-Redundant Layers (`dss_rules.pl`)
 
-1. **Knowledge Base (`knowledge_base.pl`):**
-   - `track(Id, Title, Artist, Genre, BPM, Valence, Energy, Instrumentalness).`
-   - `user(Id, Name, Activity, HeartRate, StressLevel, Goal, PreferredGenres).`
-2. **Decision Rules (`dss_rules.pl`):**
-   - `recommendable/2` checks four simple constraints using Prolog's native backward chaining:
-     - `activity/2`: matches tempo and energy to the user's state (`high_stress`, `intense_workout`, `before_sleep`, or `normal_state`).
-     - `study/2`: requires instrumental, steady tracks (`Instrumentalness >= 0.70`, `70 <= BPM <= 95`) when studying.
-     - `safe/2`: uses negation as failure (`\+`) to block fast or intense tracks when heart rate and stress are high.
-     - `sleep/2`: enforces gentle audio limits (`BPM <= 68`, `Energy <= 0.30`) before sleep.
-   - `track_score/3` ranks compatible tracks from `0` to `100` combining tempo closeness (`50`), preferred genre match (`25`), and audio mood/instrumentalness (`25`).
-   - `calm_playlist/2` builds a 3-step playlist (`entry -> bridge -> target`) with decreasing BPM for stressed users.
+```prolog
+recommendable(TrackId, UserId) :-
+    time_of_day_fit(TrackId, UserId),   % Layer 1: time_of_day, loudness_db, acousticness
+    biometrics_fit(TrackId, UserId),    % Layer 2: HR - RestingHR, stress, bpm, energy
+    context_fit(TrackId, UserId),       % Layer 3: activity, inst, danceability, acoustic, valence
+    safe(TrackId, UserId).              % Layer 4: negation-as-failure safety barriers
+```
+
+* **`time_of_day_fit/2`**: uses `time_of_day` (`night`, `evening`, `afternoon`, `morning`) to enforce `loudness_db` and `acousticness` limits.
+* **`biometrics_fit/2`**: computes relative heart-rate elevation `HR - RestingHR` combined with `stress_level` and `goal`.
+* **`context_fit/2`**: applies activity-specific constraints using `instrumentalness`, `danceability`, `acousticness`, and `valence`.
+* **`safe/2`**: uses negation as failure (`\+`) to block tracks that are too fast, loud, or intense during severe stress/exhaustion.
+
+**Ranking (`track_score/3`, 0–100):**
+* Tempo closeness (`40` pts)
+* Genre preference with hierarchy `genre_family/2` (`25` exact, `12` same family, `0` otherwise)
+* Mood & instrumentalness (`20` pts)
+* Semantic `track_tag/2` match (`10` pts) + `duration_s` fit (`5` pts)
+
+On Sarah (`user_sarah`), every single layer genuinely narrows the pool: `30 -> 29 -> 17 -> 13 -> 8`.
 
 ---
 
 ## How to Run and Test (SWI-Prolog)
 
-Start SWI-Prolog from the project directory (this automatically prints all users, the first 5 tracks, and available commands):
+Start SWI-Prolog from the project directory (automatically prints all 6 users, first 5 tracks, and commands):
 ```bash
 swipl -s main.pl
 ```
 
-Run any of the following queries at the `?-` prompt:
 ```prolog
-?- show_users.                     % List all users and parameters
-?- show_tracks.                    % List first 5 tracks in catalog
-?- recommend(user_sarah).          % Best track + top 5 compatible tracks for Sarah
-?- top_tracks(user_sarah).         % Top 5 compatible tracks for Sarah
-?- recommend_playlist(user_sarah). % Build a 3-step gradual calm playlist
-?- check_custom(115, 80, high_stress_work, stress_relief, [ambient]).
-?- demo.                           % Show 3 sample cases and a 3-step playlist
+?- trace_filter(user_sarah).       % Track count after each of the 4 layers
+?- recommend(user_sarah).          % Layer trace, best track, and top 5 matches
+?- top_tracks(user_sarah).         % Top 5 compatible tracks for a user
+?- recommend_playlist(user_sarah). % Build 3-step gradual calm playlist
+?- check_custom(115, 62, 80, afternoon, high_stress_work, stress_relief, [ambient]).
+?- demo.                           % Run sample recommendations
 ?- run_tests.                      % Run all 10 unit tests
-?- help.                           % Show available commands
 ```
