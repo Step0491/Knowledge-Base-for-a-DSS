@@ -14,8 +14,8 @@ Knowledge-Base-for-a-DSS/
 ├── data/
 │   ├── spotify_tracks.json        # Raw track dataset (30 tracks, all audio attributes)
 │   └── smartwatch_biometrics.json # Raw user profiles (6 users, all telemetry fields)
-├── knowledge_base.pl              # genre_family/2, track/12, track_tag/2, user/9
-├── dss_rules.pl                   # 4 non-redundant layers, hierarchy scoring, 3-step playlist
+├── knowledge_base.pl              # genre/2, track/12, track_tag/2, user/9
+├── dss_rules.pl                   # 4 layers (daytime, biometrics, context, safe) + ranking
 ├── main.pl                        # Startup overview, trace_filter/1, recommend/1, tests
 ├── DSS_Project_Documentation.odt  # Editable project documentation (ODT)
 └── DSS_Project_Documentation.pdf  # Project documentation (PDF)
@@ -27,20 +27,20 @@ Knowledge-Base-for-a-DSS/
 
 ```prolog
 recommendable(TrackId, UserId) :-
-    time_of_day_fit(TrackId, UserId),   % Layer 1: time_of_day, loudness_db, acousticness
-    biometrics_fit(TrackId, UserId),    % Layer 2: HR - RestingHR, stress, bpm, energy
-    context_fit(TrackId, UserId),       % Layer 3: activity, inst, danceability, acoustic, valence
-    safe(TrackId, UserId).              % Layer 4: negation-as-failure safety barriers
+    daytime(TrackId, UserId),      % Layer 1: time of day, loudness_db, acousticness
+    biometrics(TrackId, UserId),   % Layer 2: HR - RestingHR, stress, bpm, energy
+    context(TrackId, UserId),      % Layer 3: activity, inst, danceability, valence
+    safe(TrackId, UserId).         % Layer 4: safety barriers (\+)
 ```
 
-* **`time_of_day_fit/2`**: uses `time_of_day` (`night`, `evening`, `afternoon`, `morning`) to enforce `loudness_db` and `acousticness` limits.
-* **`biometrics_fit/2`**: computes relative heart-rate elevation `HR - RestingHR` combined with `stress_level` and `goal`.
-* **`context_fit/2`**: applies activity-specific constraints using `instrumentalness`, `danceability`, `acousticness`, and `valence`.
+* **`daytime/2`**: uses `time_of_day` (`night`, `evening`, `afternoon`, `morning`) to enforce `loudness_db` and `acousticness` limits.
+* **`biometrics/2`**: computes relative heart-rate elevation `HR - RestingHR` combined with `stress_level` and `goal`.
+* **`context/2`**: applies activity-specific constraints using `instrumentalness`, `danceability`, `acousticness`, and `valence`.
 * **`safe/2`**: uses negation as failure (`\+`) to block tracks that are too fast, loud, or intense during severe stress/exhaustion.
 
 **Ranking (`track_score/3`, 0–100):**
 * Tempo closeness (`40` pts)
-* Genre preference with hierarchy `genre_family/2` (`25` exact, `12` same family, `0` otherwise)
+* Genre preference with hierarchy `genre/2` (`25` exact, `12` same category, `0` otherwise)
 * Mood & instrumentalness (`20` pts)
 * Semantic `track_tag/2` match (`10` pts) + `duration_s` fit (`5` pts)
 

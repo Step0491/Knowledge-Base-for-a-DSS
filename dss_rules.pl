@@ -10,41 +10,41 @@
 % -------------------------------------------------------------------------
 
 recommendable(TrackId, UserId) :-
-    time_of_day_fit(TrackId, UserId),   % Layer 1: time_of_day, loudness_db, acousticness
-    biometrics_fit(TrackId, UserId),    % Layer 2: HR - RestingHR, stress, bpm, energy
-    context_fit(TrackId, UserId),       % Layer 3: activity, instrumentalness, danceability, valence
-    safe(TrackId, UserId).              % Layer 4: negation-as-failure safety barriers
+    daytime(TrackId, UserId),      % Layer 1: time of day, loudness, acousticness
+    biometrics(TrackId, UserId),   % Layer 2: HR - RestingHR, stress, bpm, energy
+    context(TrackId, UserId),      % Layer 3: activity, instrumentalness, danceability, valence
+    safe(TrackId, UserId).         % Layer 4: safety barriers (\+)
 
 % -------------------------------------------------------------------------
-% LAYER 1: TIME OF DAY FIT (uses time_of_day, loudness_db, acousticness)
+% LAYER 1: DAYTIME (uses time_of_day, loudness_db, acousticness)
 % -------------------------------------------------------------------------
 
-time_of_day_fit(TrackId, UserId) :-
+daytime(TrackId, UserId) :-
     user(UserId, _, _, _, _, _, TimeOfDay, _, _),
     track(TrackId, _, _, _, _, _, _, _, Acoustic, _, Loudness, _),
-    time_rule(TimeOfDay, Acoustic, Loudness).
+    daytime_rule(TimeOfDay, Acoustic, Loudness).
 
-time_rule(night, Acoustic, Loudness) :-
+daytime_rule(night, Acoustic, Loudness) :-
     !,
     Loudness =< -18.0,
     Acoustic >= 0.70.
-time_rule(evening, _, Loudness) :-
+daytime_rule(evening, _, Loudness) :-
     !,
     Loudness =< -11.0.
-time_rule(afternoon, _, Loudness) :-
+daytime_rule(afternoon, _, Loudness) :-
     !,
     Loudness =< -5.0.
-time_rule(_, _, _).
+daytime_rule(_, _, _).
 
 % -------------------------------------------------------------------------
-% LAYER 2: BIOMETRICS FIT (uses HR, RestingHR, Stress, BPM, Energy)
+% LAYER 2: BIOMETRICS (uses HR, RestingHR, Stress, BPM, Energy)
 % -------------------------------------------------------------------------
 
 hr_delta(UserId, Delta) :-
     user(UserId, _, _, HR, RestingHR, _, _, _, _),
     Delta is HR - RestingHR.
 
-biometrics_fit(TrackId, UserId) :-
+biometrics(TrackId, UserId) :-
     user(UserId, _, _, _, _, Stress, _, Goal, _),
     hr_delta(UserId, Delta),
     track(TrackId, _, _, _, BPM, _, Energy, _, _, _, _, _),
@@ -88,10 +88,10 @@ bio_rule(_, _, _, BPM, Energy) :-
     Energy =< 0.70.
 
 % -------------------------------------------------------------------------
-% LAYER 3: ACTIVITY CONTEXT FIT (uses activity, inst, dance, acoustic, valence)
+% LAYER 3: CONTEXT (uses activity, inst, dance, acoustic, valence)
 % -------------------------------------------------------------------------
 
-context_fit(TrackId, UserId) :-
+context(TrackId, UserId) :-
     user(UserId, _, Activity, _, _, _, _, _, _),
     track(TrackId, _, _, _, BPM, Valence, Energy, Dance, Acoustic, Inst, _, _),
     context_rule(Activity, BPM, Valence, Energy, Dance, Acoustic, Inst).
@@ -172,14 +172,14 @@ duration_fit(study_focus, D)    :- D >= 240, !.
 duration_fit(pre_sleep, D)      :- D >= 240, !.
 duration_fit(_, D)              :- D >= 180, D =< 320.
 
-% Direct genre match = 25, same genre_family = 12, otherwise = 0
+% Direct genre match = 25, same genre category = 12, otherwise = 0
 genre_score(Genre, PreferredGenres, 25.0) :-
     in_list(Genre, PreferredGenres),
     !.
 genre_score(Genre, PreferredGenres, 12.0) :-
-    genre_family(Genre, Family),
+    genre(Genre, Category),
     in_list(Pref, PreferredGenres),
-    genre_family(Pref, Family),
+    genre(Pref, Category),
     !.
 genre_score(_, _, 0.0).
 

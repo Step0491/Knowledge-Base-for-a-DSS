@@ -48,18 +48,18 @@ trace_filter(UserId) :-
     user(UserId, Name, Act, HR, RHR, Stress, Time, Goal, _),
     Delta is HR - RHR,
     findall(T, track(T, _, _, _, _, _, _, _, _, _, _, _), L0),
-    findall(T, (in_list(T, L0), time_of_day_fit(T, UserId)), L1),
-    findall(T, (in_list(T, L1), biometrics_fit(T, UserId)), L2),
-    findall(T, (in_list(T, L2), context_fit(T, UserId)), L3),
+    findall(T, (in_list(T, L0), daytime(T, UserId)), L1),
+    findall(T, (in_list(T, L1), biometrics(T, UserId)), L2),
+    findall(T, (in_list(T, L2), context(T, UserId)), L3),
     findall(T, (in_list(T, L3), safe(T, UserId)), L4),
     length(L0, N0), length(L1, N1), length(L2, N2), length(L3, N3), length(L4, N4),
     format('~n--- 4-LAYER FILTER TRACE FOR ~w (~w) ---~n', [Name, UserId]),
     format('  Profile: act=~w | time=~w | HR=~0f (rest ~0f, +~0f) | stress=~0f | goal=~w~n',
            [Act, Time, HR, RHR, Delta, Stress, Goal]),
     format('  [0] All tracks in KB:        ~w~n', [N0]),
-    format('  [1] After time_of_day_fit:   ~w  (time=~w, loudness/acoustic)~n', [N1, Time]),
-    format('  [2] After biometrics_fit:    ~w  (HR delta +~0f, stress=~0f)~n', [N2, Delta, Stress]),
-    format('  [3] After context_fit:       ~w  (act=~w, inst/dance/acoustic/valence)~n', [N3, Act]),
+    format('  [1] After daytime:           ~w  (time=~w, loudness/acoustic)~n', [N1, Time]),
+    format('  [2] After biometrics:        ~w  (HR delta +~0f, stress=~0f)~n', [N2, Delta, Stress]),
+    format('  [3] After context:           ~w  (act=~w, inst/dance/acoustic/valence)~n', [N3, Act]),
     format('  [4] After safe (negation):   ~w  (blocks loud/fast/intense when stressed)~n', [N4]).
 
 % top_tracks(+UserId)
@@ -185,15 +185,15 @@ run_tests :-
     format('  [+] Test 8 (Safety Barrier - Sarah + Rock Blocked): PASSED~n'),
 
     % 9. Context barrier blocks vocal pop for studying Marco
-    \+ context_fit(euphoric_run_anthem, user_marco),
+    \+ context(euphoric_run_anthem, user_marco),
     format('  [+] Test 9 (Study Context Barrier - Marco + Vocal Pop Blocked): PASSED~n'),
 
-    % 10. Genre hierarchy bonus: exact (25) > family (12) > none (0)
+    % 10. Genre hierarchy bonus: exact (25) > same category (12) > none (0)
     genre_score(ambient, [ambient], GExact),
-    genre_score(classical, [ambient], GFamily),
+    genre_score(classical, [ambient], GCat),
     genre_score(rock, [ambient], GNone),
-    GExact > GFamily, GFamily > GNone,
-    format('  [+] Test 10 (Genre Hierarchy Bonus): PASSED (~0f > ~0f > ~0f)~n', [GExact, GFamily, GNone]),
+    GExact > GCat, GCat > GNone,
+    format('  [+] Test 10 (Genre Hierarchy Bonus): PASSED (~0f > ~0f > ~0f)~n', [GExact, GCat, GNone]),
 
     format('[SUCCESS] All 10 Pure Prolog tests passed!~n~n').
 

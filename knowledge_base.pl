@@ -3,21 +3,21 @@
 % Complete Spotify audio features, genre hierarchy, tags, and user profiles.
 % =========================================================================
 
-% genre_family(Genre, Family).
-genre_family(ambient, calm_family).
-genre_family(classical, calm_family).
-genre_family(lofi, focus_family).
-genre_family(jazz, focus_family).
-genre_family(cinematic, focus_family).
-genre_family(acoustic, melodic_family).
-genre_family(indie, melodic_family).
-genre_family(pop, melodic_family).
-genre_family(deep_house, electronic_family).
-genre_family(synthwave, electronic_family).
-genre_family(electronic, electronic_family).
-genre_family(techno, electronic_family).
-genre_family(rock, intense_family).
-genre_family(metal, intense_family).
+% genre(Genre, Category).
+genre(ambient, calm).
+genre(classical, calm).
+genre(lofi, focus).
+genre(jazz, focus).
+genre(cinematic, focus).
+genre(acoustic, melodic).
+genre(indie, melodic).
+genre(pop, melodic).
+genre(deep_house, electronic).
+genre(synthwave, electronic).
+genre(electronic, electronic).
+genre(techno, electronic).
+genre(rock, intense).
+genre(metal, intense).
 
 % track(Id, Title, Artist, Genre, BPM, Valence, Energy, Danceability, Acousticness, Instrumentalness, LoudnessDb, DurationS).
 :- dynamic track/12.
