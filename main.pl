@@ -4,9 +4,62 @@
 % =========================================================================
 
 :- consult('dss_rules.pl').
+:- initialization(show_overview).
+
+% show_users
+% Prints all smartwatch user profiles in the knowledge base.
+show_users :-
+    format('~n--- USERS IN KNOWLEDGE BASE ---~n'),
+    forall(user(Id, Name, Act, HR, Stress, Goal, Genres),
+           format('  ~w : ~w | act=~w | HR=~0f | stress=~0f | goal=~w | genres=~w~n',
+                  [Id, Name, Act, HR, Stress, Goal, Genres])).
+
+% show_tracks
+% Prints the first 5 tracks in the knowledge base as a quick sample.
+show_tracks :-
+    findall(track(Id, Title, Artist, Genre, BPM, Val, Eng, Inst),
+            track(Id, Title, Artist, Genre, BPM, Val, Eng, Inst),
+            Tracks),
+    length(Tracks, Total),
+    format('~n--- SAMPLE TRACKS (first 5 of ~w) ---~n', [Total]),
+    print_track_sample(Tracks, 1, 5).
+
+print_track_sample([], _, _).
+print_track_sample(_, N, Limit) :- N > Limit, !.
+print_track_sample([track(Id, Title, _, Genre, BPM, _, Eng, Inst)|Rest], N, Limit) :-
+    format('  ~w. ~w ("~w") [~w] | ~0f BPM | E:~2f | Inst:~2f~n',
+           [N, Id, Title, Genre, BPM, Eng, Inst]),
+    N1 is N + 1,
+    print_track_sample(Rest, N1, Limit).
+
+% show_overview
+% Automatically prints dataset summary and available commands on load.
+show_overview :-
+    show_users,
+    show_tracks,
+    help.
+
+% top_tracks(+UserId)
+% Prints the top 5 compatible tracks ranked for UserId.
+top_tracks(UserId) :-
+    user(UserId, Name, _, _, _, _, _),
+    format('~n--- TOP 5 TRACKS FOR ~w (~w) ---~n', [Name, UserId]),
+    ( ranked_tracks(UserId, Ranked)
+    -> print_top_n(Ranked, 1, 5)
+    ;  format('  [!] No compatible tracks found.~n')
+    ).
+
+print_top_n([], _, _).
+print_top_n(_, N, Limit) :- N > Limit, !.
+print_top_n([Score-TId|Rest], N, Limit) :-
+    track(TId, Title, Artist, Genre, BPM, _, Eng, Inst),
+    format('  ~w. ~w ("~w" - ~w) [~w] | Score: ~1f | ~0f BPM | E:~2f | Inst:~2f~n',
+           [N, TId, Title, Artist, Genre, Score, BPM, Eng, Inst]),
+    N1 is N + 1,
+    print_top_n(Rest, N1, Limit).
 
 % recommend(+UserId)
-% Finds and prints the best track for UserId with a short explanation.
+% Finds and prints the best track for UserId, its reason, and top 5 matches.
 recommend(UserId) :-
     user(UserId, Name, Activity, HR, Stress, Goal, _),
     format('~n========================================================================~n'),
@@ -14,12 +67,14 @@ recommend(UserId) :-
     format('========================================================================~n'),
     format(' User: ~w (~w)~n', [Name, UserId]),
     format(' Activity: ~w | Heart Rate: ~0f BPM | Stress: ~0f/100 | Goal: ~w~n', [Activity, HR, Stress, Goal]),
-    ( best_track(UserId, TrackId, Score)
+    ( ranked_tracks(UserId, [Score-TrackId|Rest])
     -> track(TrackId, Title, Artist, Genre, BPM, Valence, Energy, Inst),
        format(' -> Recommended: "~w" by ~w [~w]~n', [Title, Artist, Genre]),
        format(' -> Score: ~1f / 100.0 | BPM: ~0f | Energy: ~2f | Valence: ~2f | Instrumental: ~2f~n',
               [Score, BPM, Energy, Valence, Inst]),
-       explain_reason(UserId, BPM, Inst)
+       explain_reason(UserId, BPM, Inst),
+       format('~n Top 5 Compatible Tracks for ~w:~n', [Name]),
+       print_top_n([Score-TrackId|Rest], 1, 5)
     ;  format(' [!] No compatible track found.~n')
     ),
     format('========================================================================~n~n').
@@ -147,7 +202,11 @@ run_tests :-
 
 help :-
     format('~nAvailable Prolog Commands:~n'),
-    format('  ?- recommend(user_sarah).          - Recommend best track for a user.~n'),
+    format('  ?- show_users.                     - List all users and their parameters.~n'),
+    format('  ?- show_tracks.                    - List first 5 tracks in catalog.~n'),
+    format('  ?- show_overview.                  - Print users, sample tracks, and help.~n'),
+    format('  ?- recommend(user_sarah).          - Recommend best track + top 5 for user.~n'),
+    format('  ?- top_tracks(user_sarah).         - List top 5 compatible tracks for user.~n'),
     format('  ?- recommend_playlist(user_sarah). - Build 3-step gradual calm playlist.~n'),
     format('  ?- check_custom(115, 80, high_stress_work, stress_relief, [ambient]).~n'),
     format('  ?- demo.                           - Run sample recommendations.~n'),

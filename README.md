@@ -17,9 +17,7 @@ Knowledge-Base-for-a-DSS/
 ├── knowledge_base.pl              # Prolog facts: track/8 and user/7
 ├── dss_rules.pl                   # Prolog rules, safety checks, scoring, playlist
 ├── main.pl                        # Queries, demo, custom check, and unit tests
-├── DSS_Project_Documentation.odt  # Editable project documentation (ODT)
-├── DSS_Project_Documentation.pdf  # Project documentation (PDF)
-└── LICENSE
+└── DSS_Project_Documentation.pdf  # Project documentation (PDF)
 ```
 
 ---
@@ -42,17 +40,20 @@ Knowledge-Base-for-a-DSS/
 
 ## How to Run and Test (SWI-Prolog)
 
-Start SWI-Prolog from the project directory:
+Start SWI-Prolog from the project directory (this automatically prints all users, the first 5 tracks, and available commands):
 ```bash
 swipl -s main.pl
 ```
 
 Run any of the following queries at the `?-` prompt:
 ```prolog
-?- run_tests.                     % Run all 10 unit tests
-?- demo.                          % Show 3 sample cases and a 3-step playlist
-?- recommend(user_sarah).         % Recommend the best track for Sarah
-?- recommend_playlist(user_sarah).% Build a 3-step gradual calm playlist
+?- show_users.                     % List all users and parameters
+?- show_tracks.                    % List first 5 tracks in catalog
+?- recommend(user_sarah).          % Best track + top 5 compatible tracks for Sarah
+?- top_tracks(user_sarah).         % Top 5 compatible tracks for Sarah
+?- recommend_playlist(user_sarah). % Build a 3-step gradual calm playlist
 ?- check_custom(115, 80, high_stress_work, stress_relief, [ambient]).
-?- help.                          % Show available commands
+?- demo.                           % Show 3 sample cases and a 3-step playlist
+?- run_tests.                      % Run all 10 unit tests
+?- help.                           % Show available commands
 ```

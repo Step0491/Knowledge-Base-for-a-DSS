@@ -166,14 +166,17 @@ track_score(TrackId, UserId, Score) :-
     AudioScore is (Valence * 15.0) + (Inst * 10.0),
     Score is min(100.0, TempoScore + GenreBonus + AudioScore).
 
-best_track(UserId, BestTrackId, BestScore) :-
+ranked_tracks(UserId, RankedPairs) :-
     findall(Score-TId, (
         recommendable(TId, UserId),
         track_score(TId, UserId, Score)
     ), Pairs),
     Pairs \= [],
     keysort(Pairs, AscPairs),
-    reverse_list(AscPairs, [BestScore-BestTrackId|_]).
+    reverse_list(AscPairs, RankedPairs).
+
+best_track(UserId, BestTrackId, BestScore) :-
+    ranked_tracks(UserId, [BestScore-BestTrackId|_]).
 
 % -------------------------------------------------------------------------
 % LEVEL 5: 3-STEP GRADUAL CALM PLAYLIST
