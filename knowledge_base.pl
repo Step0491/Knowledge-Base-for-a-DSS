@@ -154,9 +154,9 @@ track_tag(sleep_prelude_lullaby, relaxing).
 % user(Id, Name, Activity, HeartRate, RestingHR, Stress, TimeOfDay, Goal, PreferredGenres).
 :- dynamic user/9.
 
-user(user_sarah, 'Sarah Miller', high_stress_work, 114.0, 62.0, 84.0, afternoon, stress_relief, [ambient, classical, lofi]).
-user(user_alex, 'Alex Chen', cardio_running, 146.0, 58.0, 45.0, morning, workout_boost, [electronic, synthwave, techno, pop]).
-user(user_marco, 'Marco Rossi', deep_focus_study, 74.0, 64.0, 32.0, morning, study_focus, [lofi, classical, ambient, electronic]).
-user(user_elena, 'Elena Rostova', post_workout_recovery, 122.0, 60.0, 48.0, evening, recovery, [acoustic, ambient, deep_house]).
-user(user_david, 'David Becker', sleep_preparation, 68.0, 59.0, 22.0, night, pre_sleep, [ambient, classical]).
-user(user_clara, 'Clara Dupont', active_commute, 96.0, 65.0, 38.0, morning, commute_energy, [indie, acoustic, pop, deep_house]).
+user(sarah, 'Sarah Miller', high_stress_work, 114.0, 62.0, 84.0, afternoon, stress_relief, [ambient, classical, lofi]).
+user(alex, 'Alex Chen', cardio_running, 146.0, 58.0, 45.0, morning, workout_boost, [electronic, synthwave, techno, pop]).
+user(marco, 'Marco Rossi', deep_focus_study, 74.0, 64.0, 32.0, morning, study_focus, [lofi, classical, ambient, electronic]).
+user(elena, 'Elena Rostova', post_workout_recovery, 122.0, 60.0, 48.0, evening, recovery, [acoustic, ambient, deep_house]).
+user(david, 'David Becker', sleep_preparation, 68.0, 59.0, 22.0, night, pre_sleep, [ambient, classical]).
+user(clara, 'Clara Dupont', active_commute, 96.0, 65.0, 38.0, morning, commute_energy, [indie, acoustic, pop, deep_house]).

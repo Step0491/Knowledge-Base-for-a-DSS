@@ -208,31 +208,6 @@ best_track(UserId, BestTrackId, BestScore) :-
     ranked_tracks(UserId, [BestScore-BestTrackId|_]).
 
 % -------------------------------------------------------------------------
-% 3-STEP GRADUAL CALM PLAYLIST (Entry -> Bridge -> Target)
-% -------------------------------------------------------------------------
-
-calm_playlist(UserId, [T1, T2, T3]) :-
-    user(UserId, _, _, CurrentHR, _, _, _, _, _),
-    track(T1, _, _, _, BPM1, _, Eng1, _, _, Inst1, _, _),
-    abs(BPM1 - CurrentHR) =< 18.0,
-    Eng1 =< 0.60,
-    Inst1 >= 0.75,
-
-    track(T2, _, _, _, BPM2, _, Eng2, _, _, Inst2, _, _),
-    BPM2 >= 80.0, BPM2 =< 95.0,
-    Eng2 =< 0.50, Inst2 >= 0.70,
-    T2 \= T1,
-
-    track(T3, _, _, _, BPM3, _, Eng3, _, _, Inst3, _, _),
-    BPM3 =< 68.0,
-    Eng3 =< 0.25, Inst3 >= 0.85,
-    T3 \= T1, T3 \= T2,
-
-    BPM1 >= BPM2,
-    BPM2 >= BPM3,
-    !.
-
-% -------------------------------------------------------------------------
 % PORTABLE LIST HELPERS
 % -------------------------------------------------------------------------
 
