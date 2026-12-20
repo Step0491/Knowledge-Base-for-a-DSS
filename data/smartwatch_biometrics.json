@@ -33,17 +33,6 @@
     "preferred_genres": ["lofi", "classical", "ambient", "electronic"]
   },
   {
-    "user_id": "user_elena",
-    "name": "Elena Rostova",
-    "current_activity": "post_workout_recovery",
-    "heart_rate_bpm": 122,
-    "resting_heart_rate": 60,
-    "stress_level": 48,
-    "time_of_day": "evening",
-    "target_health_goal": "recovery",
-    "preferred_genres": ["acoustic", "ambient", "deep_house"]
-  },
-  {
     "user_id": "user_david",
     "name": "David Becker",
     "current_activity": "sleep_preparation",
@@ -53,16 +42,5 @@
     "time_of_day": "night",
     "target_health_goal": "pre_sleep",
     "preferred_genres": ["ambient", "classical"]
-  },
-  {
-    "user_id": "user_clara",
-    "name": "Clara Dupont",
-    "current_activity": "active_commute",
-    "heart_rate_bpm": 96,
-    "resting_heart_rate": 65,
-    "stress_level": 38,
-    "time_of_day": "morning",
-    "target_health_goal": "commute_energy",
-    "preferred_genres": ["indie", "acoustic", "pop", "deep_house"]
   }
 ]

@@ -12,7 +12,12 @@
     "instrumentalness": 0.96,
     "loudness_db": -22.5,
     "duration_s": 320,
-    "health_attributes": ["stress_reduction", "relaxing", "sleep_induction", "anxiety_relief"]
+    "health_attributes": [
+      "stress_reduction",
+      "relaxing",
+      "sleep_induction",
+      "anxiety_relief"
+    ]
   },
   {
     "track_id": "clair_de_lune",
@@ -27,7 +32,11 @@
     "instrumentalness": 0.94,
     "loudness_db": -20.1,
     "duration_s": 305,
-    "health_attributes": ["stress_reduction", "deep_focus", "recovery_cooling", "calming"]
+    "health_attributes": [
+      "stress_reduction",
+      "deep_focus",
+      "calming"
+    ]
   },
   {
     "track_id": "delta_sleep_stream",
@@ -37,12 +46,16 @@
     "bpm": 55,
     "valence": 0.25,
     "energy": 0.08,
-    "danceability": 0.10,
+    "danceability": 0.1,
     "acousticness": 0.95,
     "instrumentalness": 0.99,
     "loudness_db": -24.8,
     "duration_s": 360,
-    "health_attributes": ["sleep_induction", "relaxing", "hr_deceleration"]
+    "health_attributes": [
+      "sleep_induction",
+      "relaxing",
+      "hr_deceleration"
+    ]
   },
   {
     "track_id": "gymnopedie_no1",
@@ -57,7 +70,12 @@
     "instrumentalness": 0.95,
     "loudness_db": -21.4,
     "duration_s": 210,
-    "health_attributes": ["stress_reduction", "deep_focus", "peaceful", "heart_rate_stabilization"]
+    "health_attributes": [
+      "stress_reduction",
+      "deep_focus",
+      "peaceful",
+      "heart_rate_stabilization"
+    ]
   },
   {
     "track_id": "peaceful_mind_breeze",
@@ -67,12 +85,15 @@
     "bpm": 68,
     "valence": 0.48,
     "energy": 0.22,
-    "danceability": 0.30,
+    "danceability": 0.3,
     "acousticness": 0.88,
     "instrumentalness": 0.91,
     "loudness_db": -19.2,
     "duration_s": 280,
-    "health_attributes": ["stress_reduction", "relaxation", "recovery_cooling"]
+    "health_attributes": [
+      "stress_reduction",
+      "relaxation"
+    ]
   },
   {
     "track_id": "lofi_study_rain",
@@ -87,7 +108,12 @@
     "instrumentalness": 0.89,
     "loudness_db": -16.0,
     "duration_s": 225,
-    "health_attributes": ["deep_focus", "alpha_wave_stimulation", "mild_relaxation", "work_flow"]
+    "health_attributes": [
+      "deep_focus",
+      "alpha_wave_stimulation",
+      "mild_relaxation",
+      "work_flow"
+    ]
   },
   {
     "track_id": "analog_warmth_lofi",
@@ -102,7 +128,11 @@
     "instrumentalness": 0.86,
     "loudness_db": -15.2,
     "duration_s": 215,
-    "health_attributes": ["deep_focus", "concentration", "stress_reduction"]
+    "health_attributes": [
+      "deep_focus",
+      "concentration",
+      "stress_reduction"
+    ]
   },
   {
     "track_id": "nordic_dawn_acoustic",
@@ -117,7 +147,11 @@
     "instrumentalness": 0.78,
     "loudness_db": -17.5,
     "duration_s": 240,
-    "health_attributes": ["relaxation", "positive_mood", "deep_focus"]
+    "health_attributes": [
+      "relaxation",
+      "positive_mood",
+      "deep_focus"
+    ]
   },
   {
     "track_id": "solitary_cello_resonance",
@@ -132,7 +166,11 @@
     "instrumentalness": 0.98,
     "loudness_db": -18.7,
     "duration_s": 275,
-    "health_attributes": ["deep_focus", "emotional_resonance", "stress_downregulation_intermediate"]
+    "health_attributes": [
+      "deep_focus",
+      "emotional_resonance",
+      "stress_downregulation_intermediate"
+    ]
   },
   {
     "track_id": "midnight_tokyo_chill",
@@ -140,14 +178,18 @@
     "artist": "Urban Lo-Fi Collective",
     "genre": "lofi",
     "bpm": 84,
-    "valence": 0.60,
-    "energy": 0.40,
+    "valence": 0.6,
+    "energy": 0.4,
     "danceability": 0.68,
     "acousticness": 0.55,
     "instrumentalness": 0.84,
     "loudness_db": -14.8,
     "duration_s": 198,
-    "health_attributes": ["deep_focus", "smooth_transition", "mood_elevation"]
+    "health_attributes": [
+      "deep_focus",
+      "smooth_transition",
+      "mood_elevation"
+    ]
   },
   {
     "track_id": "golden_hour_jazz",
@@ -162,7 +204,11 @@
     "instrumentalness": 0.88,
     "loudness_db": -16.2,
     "duration_s": 260,
-    "health_attributes": ["positive_mood", "creative_flow", "stress_reduction"]
+    "health_attributes": [
+      "positive_mood",
+      "creative_flow",
+      "stress_reduction"
+    ]
   },
   {
     "track_id": "floating_synths_reverie",
@@ -170,14 +216,18 @@
     "artist": "Astral Projection",
     "genre": "ambient",
     "bpm": 90,
-    "valence": 0.50,
+    "valence": 0.5,
     "energy": 0.45,
-    "danceability": 0.50,
+    "danceability": 0.5,
     "acousticness": 0.42,
     "instrumentalness": 0.92,
     "loudness_db": -14.5,
     "duration_s": 310,
-    "health_attributes": ["deep_focus", "stress_downregulation_entry", "cognitive_pacing"]
+    "health_attributes": [
+      "deep_focus",
+      "stress_downregulation_entry",
+      "cognitive_pacing"
+    ]
   },
   {
     "track_id": "deep_work_flowstate",
@@ -186,13 +236,17 @@
     "genre": "electronic",
     "bpm": 92,
     "valence": 0.54,
-    "energy": 0.50,
-    "danceability": 0.60,
-    "acousticness": 0.30,
+    "energy": 0.5,
+    "danceability": 0.6,
+    "acousticness": 0.3,
     "instrumentalness": 0.95,
     "loudness_db": -13.8,
     "duration_s": 340,
-    "health_attributes": ["deep_focus", "endurance_study", "distraction_blocking"]
+    "health_attributes": [
+      "deep_focus",
+      "endurance_study",
+      "distraction_blocking"
+    ]
   },
   {
     "track_id": "sunlit_coastal_drive",
@@ -207,7 +261,10 @@
     "instrumentalness": 0.35,
     "loudness_db": -11.5,
     "duration_s": 210,
-    "health_attributes": ["active_commute", "mood_elevation", "vitality_boost"]
+    "health_attributes": [
+      "mood_elevation",
+      "vitality_boost"
+    ]
   },
   {
     "track_id": "morning_coffee_acoustic",
@@ -222,7 +279,10 @@
     "instrumentalness": 0.25,
     "loudness_db": -12.0,
     "duration_s": 195,
-    "health_attributes": ["active_commute", "morning_activation", "stress_reduction"]
+    "health_attributes": [
+      "morning_activation",
+      "stress_reduction"
+    ]
   },
   {
     "track_id": "steady_stride_groove",
@@ -234,10 +294,13 @@
     "energy": 0.62,
     "danceability": 0.75,
     "acousticness": 0.22,
-    "instrumentalness": 0.70,
+    "instrumentalness": 0.7,
     "loudness_db": -10.5,
     "duration_s": 250,
-    "health_attributes": ["active_commute", "walking_cadence", "moderate_tempo"]
+    "health_attributes": [
+      "walking_cadence",
+      "moderate_tempo"
+    ]
   },
   {
     "track_id": "city_lights_pulse",
@@ -245,14 +308,17 @@
     "artist": "Veloce",
     "genre": "electronic",
     "bpm": 115,
-    "valence": 0.70,
+    "valence": 0.7,
     "energy": 0.68,
     "danceability": 0.72,
     "acousticness": 0.15,
     "instrumentalness": 0.65,
     "loudness_db": -9.8,
     "duration_s": 230,
-    "health_attributes": ["active_commute", "cardio_warmup", "mood_elevation"]
+    "health_attributes": [
+      "cardio_warmup",
+      "mood_elevation"
+    ]
   },
   {
     "track_id": "retro_synthwave_highway",
@@ -262,12 +328,16 @@
     "bpm": 120,
     "valence": 0.74,
     "energy": 0.76,
-    "danceability": 0.70,
-    "acousticness": 0.10,
-    "instrumentalness": 0.80,
+    "danceability": 0.7,
+    "acousticness": 0.1,
+    "instrumentalness": 0.8,
     "loudness_db": -8.5,
     "duration_s": 265,
-    "health_attributes": ["performance_boost", "cardio_cadence", "arousal_elevation"]
+    "health_attributes": [
+      "performance_boost",
+      "cardio_cadence",
+      "arousal_elevation"
+    ]
   },
   {
     "track_id": "aerobic_pulse_house",
@@ -276,13 +346,17 @@
     "genre": "deep_house",
     "bpm": 124,
     "valence": 0.78,
-    "energy": 0.80,
+    "energy": 0.8,
     "danceability": 0.82,
     "acousticness": 0.08,
-    "instrumentalness": 0.50,
+    "instrumentalness": 0.5,
     "loudness_db": -7.9,
     "duration_s": 280,
-    "health_attributes": ["cardio_peak_performance", "aerobic_endurance", "cadence_sync"]
+    "health_attributes": [
+      "cardio_peak_performance",
+      "aerobic_endurance",
+      "cadence_sync"
+    ]
   },
   {
     "track_id": "euphoric_run_anthem",
@@ -297,7 +371,11 @@
     "instrumentalness": 0.12,
     "loudness_db": -6.2,
     "duration_s": 215,
-    "health_attributes": ["cardio_peak_performance", "rpe_reduction", "motivation_boost"]
+    "health_attributes": [
+      "cardio_peak_performance",
+      "rpe_reduction",
+      "motivation_boost"
+    ]
   },
   {
     "track_id": "high_cadence_velocity",
@@ -309,10 +387,14 @@
     "energy": 0.89,
     "danceability": 0.74,
     "acousticness": 0.04,
-    "instrumentalness": 0.60,
+    "instrumentalness": 0.6,
     "loudness_db": -6.5,
     "duration_s": 245,
-    "health_attributes": ["cardio_peak_performance", "tempo_entrainment_cardio", "high_arousal"]
+    "health_attributes": [
+      "cardio_peak_performance",
+      "tempo_entrainment_cardio",
+      "high_arousal"
+    ]
   },
   {
     "track_id": "techno_stamina_engine",
@@ -324,10 +406,14 @@
     "energy": 0.92,
     "danceability": 0.77,
     "acousticness": 0.02,
-    "instrumentalness": 0.90,
+    "instrumentalness": 0.9,
     "loudness_db": -6.0,
     "duration_s": 315,
-    "health_attributes": ["cardio_peak_performance", "anaerobic_drive", "cadence_lock"]
+    "health_attributes": [
+      "cardio_peak_performance",
+      "anaerobic_drive",
+      "cadence_lock"
+    ]
   },
   {
     "track_id": "adrenaline_rush_rock",
@@ -335,14 +421,18 @@
     "artist": "Iron Vanguard",
     "genre": "rock",
     "bpm": 150,
-    "valence": 0.80,
+    "valence": 0.8,
     "energy": 0.95,
-    "danceability": 0.60,
+    "danceability": 0.6,
     "acousticness": 0.03,
     "instrumentalness": 0.15,
     "loudness_db": -5.1,
     "duration_s": 200,
-    "health_attributes": ["performance_boost", "hiit_intervals", "maximal_exertion"]
+    "health_attributes": [
+      "performance_boost",
+      "hiit_intervals",
+      "maximal_exertion"
+    ]
   },
   {
     "track_id": "sprint_finish_metal",
@@ -354,10 +444,14 @@
     "energy": 0.98,
     "danceability": 0.45,
     "acousticness": 0.01,
-    "instrumentalness": 0.40,
+    "instrumentalness": 0.4,
     "loudness_db": -4.2,
     "duration_s": 190,
-    "health_attributes": ["cardio_peak_performance", "anaerobic_peak", "maximum_arousal"]
+    "health_attributes": [
+      "cardio_peak_performance",
+      "anaerobic_peak",
+      "maximum_arousal"
+    ]
   },
   {
     "track_id": "cool_down_sunset_chords",
@@ -368,11 +462,13 @@
     "valence": 0.66,
     "energy": 0.52,
     "danceability": 0.68,
-    "acousticness": 0.40,
+    "acousticness": 0.4,
     "instrumentalness": 0.75,
     "loudness_db": -12.5,
     "duration_s": 270,
-    "health_attributes": ["post_workout_recovery", "hr_deceleration", "active_commute"]
+    "health_attributes": [
+      "hr_deceleration"
+    ]
   },
   {
     "track_id": "breathe_exhale_acoustic",
@@ -382,12 +478,15 @@
     "bpm": 74,
     "valence": 0.55,
     "energy": 0.28,
-    "danceability": 0.40,
+    "danceability": 0.4,
     "acousticness": 0.94,
-    "instrumentalness": 0.70,
+    "instrumentalness": 0.7,
     "loudness_db": -18.0,
     "duration_s": 220,
-    "health_attributes": ["post_workout_recovery", "stress_reduction", "respiratory_entrainment"]
+    "health_attributes": [
+      "stress_reduction",
+      "respiratory_entrainment"
+    ]
   },
   {
     "track_id": "cinematic_horizon_glow",
@@ -402,7 +501,11 @@
     "instrumentalness": 0.92,
     "loudness_db": -15.0,
     "duration_s": 330,
-    "health_attributes": ["deep_focus", "positive_mood", "emotional_balance"]
+    "health_attributes": [
+      "deep_focus",
+      "positive_mood",
+      "emotional_balance"
+    ]
   },
   {
     "track_id": "ambient_horizon_drift",
@@ -417,7 +520,11 @@
     "instrumentalness": 0.88,
     "loudness_db": -13.0,
     "duration_s": 240,
-    "health_attributes": ["calm_transition", "moderate_tempo", "relaxing"]
+    "health_attributes": [
+      "calm_transition",
+      "moderate_tempo",
+      "relaxing"
+    ]
   },
   {
     "track_id": "andante_strings_suite",
@@ -429,10 +536,13 @@
     "energy": 0.38,
     "danceability": 0.38,
     "acousticness": 0.75,
-    "instrumentalness": 0.90,
+    "instrumentalness": 0.9,
     "loudness_db": -16.5,
     "duration_s": 255,
-    "health_attributes": ["post_workout_recovery", "calm_focus", "instrumental"]
+    "health_attributes": [
+      "calm_focus",
+      "instrumental"
+    ]
   },
   {
     "track_id": "sleep_prelude_lullaby",
@@ -440,13 +550,17 @@
     "artist": "SomnoLab",
     "genre": "ambient",
     "bpm": 58,
-    "valence": 0.30,
-    "energy": 0.10,
+    "valence": 0.3,
+    "energy": 0.1,
     "danceability": 0.18,
     "acousticness": 0.96,
     "instrumentalness": 0.97,
     "loudness_db": -23.0,
     "duration_s": 350,
-    "health_attributes": ["sleep_induction", "stress_reduction", "relaxing"]
+    "health_attributes": [
+      "sleep_induction",
+      "stress_reduction",
+      "relaxing"
+    ]
   }
 ]

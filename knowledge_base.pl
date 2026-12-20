@@ -62,7 +62,6 @@ track_tag(weightless_ambient, sleep_induction).
 track_tag(weightless_ambient, anxiety_relief).
 track_tag(clair_de_lune, stress_reduction).
 track_tag(clair_de_lune, deep_focus).
-track_tag(clair_de_lune, recovery_cooling).
 track_tag(clair_de_lune, calming).
 track_tag(delta_sleep_stream, sleep_induction).
 track_tag(delta_sleep_stream, relaxing).
@@ -73,7 +72,6 @@ track_tag(gymnopedie_no1, peaceful).
 track_tag(gymnopedie_no1, heart_rate_stabilization).
 track_tag(peaceful_mind_breeze, stress_reduction).
 track_tag(peaceful_mind_breeze, relaxation).
-track_tag(peaceful_mind_breeze, recovery_cooling).
 track_tag(lofi_study_rain, deep_focus).
 track_tag(lofi_study_rain, alpha_wave_stimulation).
 track_tag(lofi_study_rain, mild_relaxation).
@@ -99,16 +97,12 @@ track_tag(floating_synths_reverie, cognitive_pacing).
 track_tag(deep_work_flowstate, deep_focus).
 track_tag(deep_work_flowstate, endurance_study).
 track_tag(deep_work_flowstate, distraction_blocking).
-track_tag(sunlit_coastal_drive, active_commute).
 track_tag(sunlit_coastal_drive, mood_elevation).
 track_tag(sunlit_coastal_drive, vitality_boost).
-track_tag(morning_coffee_acoustic, active_commute).
 track_tag(morning_coffee_acoustic, morning_activation).
 track_tag(morning_coffee_acoustic, stress_reduction).
-track_tag(steady_stride_groove, active_commute).
 track_tag(steady_stride_groove, walking_cadence).
 track_tag(steady_stride_groove, moderate_tempo).
-track_tag(city_lights_pulse, active_commute).
 track_tag(city_lights_pulse, cardio_warmup).
 track_tag(city_lights_pulse, mood_elevation).
 track_tag(retro_synthwave_highway, performance_boost).
@@ -132,10 +126,7 @@ track_tag(adrenaline_rush_rock, maximal_exertion).
 track_tag(sprint_finish_metal, cardio_peak_performance).
 track_tag(sprint_finish_metal, anaerobic_peak).
 track_tag(sprint_finish_metal, maximum_arousal).
-track_tag(cool_down_sunset_chords, post_workout_recovery).
 track_tag(cool_down_sunset_chords, hr_deceleration).
-track_tag(cool_down_sunset_chords, active_commute).
-track_tag(breathe_exhale_acoustic, post_workout_recovery).
 track_tag(breathe_exhale_acoustic, stress_reduction).
 track_tag(breathe_exhale_acoustic, respiratory_entrainment).
 track_tag(cinematic_horizon_glow, deep_focus).
@@ -144,7 +135,6 @@ track_tag(cinematic_horizon_glow, emotional_balance).
 track_tag(ambient_horizon_drift, calm_transition).
 track_tag(ambient_horizon_drift, moderate_tempo).
 track_tag(ambient_horizon_drift, relaxing).
-track_tag(andante_strings_suite, post_workout_recovery).
 track_tag(andante_strings_suite, calm_focus).
 track_tag(andante_strings_suite, instrumental).
 track_tag(sleep_prelude_lullaby, sleep_induction).
@@ -157,6 +147,4 @@ track_tag(sleep_prelude_lullaby, relaxing).
 user(sarah, 'Sarah Miller', high_stress_work, 114.0, 62.0, 84.0, afternoon, stress_relief, [ambient, classical, lofi]).
 user(alex, 'Alex Chen', cardio_running, 146.0, 58.0, 45.0, morning, workout_boost, [electronic, synthwave, techno, pop]).
 user(marco, 'Marco Rossi', deep_focus_study, 74.0, 64.0, 32.0, morning, study_focus, [lofi, classical, ambient, electronic]).
-user(elena, 'Elena Rostova', post_workout_recovery, 122.0, 60.0, 48.0, evening, recovery, [acoustic, ambient, deep_house]).
 user(david, 'David Becker', sleep_preparation, 68.0, 59.0, 22.0, night, pre_sleep, [ambient, classical]).
-user(clara, 'Clara Dupont', active_commute, 96.0, 65.0, 38.0, morning, commute_energy, [indie, acoustic, pop, deep_house]).

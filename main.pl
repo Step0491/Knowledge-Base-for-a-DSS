@@ -141,34 +141,22 @@ run_tests :-
     BPM4 =< 64.0, Eng4 =< 0.20, Ac4 >= 0.70, Inst4 >= 0.85, Loud4 =< -18.0,
     format('  [+] Test 4 (David - Night/Quiet/Sleep): PASSED (~w)~n', [T4]),
 
-    % 5. Elena (evening, HR+62, post_workout_recovery)
-    best_track(elena, T5, _),
-    track(T5, _, _, _, BPM5, Val5, Eng5, _, Ac5, _, Loud5, _),
-    BPM5 =< 105.0, Eng5 =< 0.60, Val5 >= 0.45, Ac5 >= 0.40, Loud5 =< -11.0,
-    format('  [+] Test 5 (Elena - Evening/Recovery/Acoustic): PASSED (~w)~n', [T5]),
-
-    % 6. Clara (morning, HR+31, active_commute)
-    best_track(clara, T6, _),
-    track(T6, _, _, _, BPM6, Val6, Eng6, Dance6, _, _, _, _),
-    BPM6 >= 70.0, BPM6 =< 120.0, Eng6 =< 0.70, Dance6 >= 0.55, Val6 >= 0.65,
-    format('  [+] Test 6 (Clara - Commute/Upbeat/Danceable): PASSED (~w)~n', [T6]),
-
-    % 7. Safety barrier blocks fast/loud rock for stressed Sarah
+    % 5. Safety barrier blocks fast/loud rock for stressed Sarah
     \+ safe(adrenaline_rush_rock, sarah),
-    format('  [+] Test 7 (Safety Barrier - Sarah + Rock Blocked): PASSED~n'),
+    format('  [+] Test 5 (Safety Barrier - Sarah + Rock Blocked): PASSED~n'),
 
-    % 8. Context barrier blocks vocal pop for studying Marco
+    % 6. Context barrier blocks vocal pop for studying Marco
     \+ context(euphoric_run_anthem, marco),
-    format('  [+] Test 8 (Study Context Barrier - Marco + Vocal Pop Blocked): PASSED~n'),
+    format('  [+] Test 6 (Study Context Barrier - Marco + Vocal Pop Blocked): PASSED~n'),
 
-    % 9. Genre hierarchy bonus: exact (25) > same category (12) > none (0)
+    % 7. Genre hierarchy bonus: exact (25) > same category (12) > none (0)
     genre_score(ambient, [ambient], GExact),
     genre_score(classical, [ambient], GCat),
     genre_score(rock, [ambient], GNone),
     GExact > GCat, GCat > GNone,
-    format('  [+] Test 9 (Genre Hierarchy Bonus): PASSED (~0f > ~0f > ~0f)~n', [GExact, GCat, GNone]),
+    format('  [+] Test 7 (Genre Hierarchy Bonus): PASSED (~0f > ~0f > ~0f)~n', [GExact, GCat, GNone]),
 
-    format('[SUCCESS] All 9 Pure Prolog tests passed!~n~n').
+    format('[SUCCESS] All 7 Pure Prolog tests passed!~n~n').
 
 help :-
     format('~nAvailable Prolog Commands:~n'),
@@ -179,4 +167,4 @@ help :-
     format('  ?- top_tracks(sarah).         - List top 5 compatible tracks for user.~n'),
     format('  ?- check_custom(115, 62, 80, afternoon, high_stress_work, stress_relief, [ambient]).~n'),
     format('  ?- demo.                      - Run sample recommendations.~n'),
-    format('  ?- run_tests.                 - Run all 9 unit tests.~n~n').
+    format('  ?- run_tests.                 - Run all 7 unit tests.~n~n').

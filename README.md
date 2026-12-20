@@ -13,7 +13,7 @@ A Pure Prolog Decision Support System that recommends music tracks using all Spo
 Knowledge-Base-for-a-DSS/
 ├── data/
 │   ├── spotify_tracks.json        # Raw dataset (30 tracks)
-│   └── smartwatch_biometrics.json # Raw dataset (6 users)
+│   └── smartwatch_biometrics.json # Raw dataset (4 users)
 ├── knowledge_base.pl              # genre/2, track/12, track_tag/2, user/9
 ├── dss_rules.pl                   # 4 layers + scoring & ranking
 ├── main.pl                        # Startup overview, trace, recommend, tests
@@ -39,16 +39,13 @@ flowchart TD
 
     B --> B1["high stress + HR delta >= 35: BPM <= 95, E <= 0.50"]
     B --> B2["workout + HR delta >= 55: BPM >= 120, E >= 0.70"]
-    B --> B3["recovery + HR delta >= 55: BPM <= 105, E <= 0.60"]
-    B --> B4["resting HR delta < 20: BPM <= 95, E <= 0.55"]
-    B --> B5["other: 70 <= BPM <= 120, E <= 0.70"]
+    B --> B3["resting HR delta < 20: BPM <= 95, E <= 0.55"]
+    B --> B4["other: 70 <= BPM <= 120, E <= 0.70"]
 
     C --> C1["high_stress_work: inst >= 0.70, acoustic >= 0.70"]
     C --> C2["deep_focus_study: inst >= 0.70, dance <= 0.70, 70-95 BPM"]
     C --> C3["cardio_running: dance >= 0.45"]
-    C --> C4["post_workout_recovery: acoustic >= 0.40, valence >= 0.45"]
-    C --> C5["sleep_preparation: inst >= 0.85, BPM <= 64, E <= 0.20"]
-    C --> C6["active_commute: dance >= 0.55, valence >= 0.65"]
+    C --> C4["sleep_preparation: inst >= 0.85, BPM <= 64, E <= 0.20"]
 
     S --> S1["not too_loud_when_stressed"]
     S --> S2["not too_intense_when_tired"]
@@ -74,9 +71,7 @@ flowchart TD
 | `sarah` | 30 → 29 → 17 → 13 → 8 | *Clair de Lune (Debussy)* | 92.9 |
 | `alex` | 30 → 30 → 7 → 7 → 7 | *Subterranean Stamina Loop* | 92.0 |
 | `marco` | 30 → 30 → 17 → 11 → 11 | *Analog Cassette Memory* | 94.4 |
-| `elena` | 30 → 21 → 21 → 13 → 13 | *Breathe and Exhale* | 88.6 |
 | `david` | 30 → 8 → 8 → 4 → 4 | *Delta Wave Binaural Serenade* | 92.4 |
-| `clara` | 30 → 30 → 17 → 6 → 6 | *Steady Stride Metropolitan* | 92.5 |
 
 ---
 
@@ -86,7 +81,7 @@ flowchart TD
 swipl -s main.pl
 ```
 
-At startup `main.pl` prints all 6 users, the first 5 tracks, and the available commands:
+At startup `main.pl` prints all 4 users, the first 5 tracks, and the available commands:
 
 ```prolog
 ?- trace_filter(sarah).   % Track count after each of the 4 layers
@@ -94,5 +89,5 @@ At startup `main.pl` prints all 6 users, the first 5 tracks, and the available c
 ?- top_tracks(sarah).     % Top 5 compatible tracks
 ?- check_custom(115, 62, 80, afternoon, high_stress_work, stress_relief, [ambient]).
 ?- demo.                  % Sample recommendations
-?- run_tests.             % Run all 9 unit tests
+?- run_tests.             % Run all 7 unit tests
 ```

@@ -66,14 +66,6 @@ bio_rule(Delta, Stress, workout_boost, BPM, Energy) :-
     BPM >= 120.0,
     Energy >= 0.70.
 
-% Elevated heart rate during recovery (cool down)
-bio_rule(Delta, Stress, _, BPM, Energy) :-
-    Stress < 65.0,
-    Delta >= 55.0,
-    !,
-    BPM =< 105.0,
-    Energy =< 0.60.
-
 % Near resting heart rate (study, sleep, calm rest)
 bio_rule(Delta, _, _, BPM, Energy) :-
     Delta < 20.0,
@@ -81,7 +73,7 @@ bio_rule(Delta, _, _, BPM, Energy) :-
     BPM =< 95.0,
     Energy =< 0.55.
 
-% Moderate activation (active commute, light movement)
+% Default moderate fallback
 bio_rule(_, _, _, BPM, Energy) :-
     BPM >= 70.0,
     BPM =< 120.0,
@@ -109,19 +101,11 @@ context_rule(deep_focus_study, BPM, _, _, Dance, _, Inst) :-
 context_rule(cardio_running, _, _, _, Dance, _, _) :-
     !,
     Dance >= 0.45.
-context_rule(post_workout_recovery, _, Valence, _, _, Acoustic, _) :-
-    !,
-    Acoustic >= 0.40,
-    Valence >= 0.45.
 context_rule(sleep_preparation, BPM, _, Energy, _, _, Inst) :-
     !,
     Inst >= 0.85,
     BPM =< 64.0,
     Energy =< 0.20.
-context_rule(active_commute, _, Valence, _, Dance, _, _) :-
-    !,
-    Dance >= 0.55,
-    Valence >= 0.65.
 context_rule(_, _, _, _, _, _, _).
 
 % -------------------------------------------------------------------------
@@ -155,8 +139,6 @@ goal_target_bpm(stress_relief, 65.0).
 goal_target_bpm(workout_boost, 145.0).
 goal_target_bpm(study_focus, 80.0).
 goal_target_bpm(pre_sleep, 55.0).
-goal_target_bpm(recovery, 80.0).
-goal_target_bpm(commute_energy, 110.0).
 
 goal_tag(stress_relief, stress_reduction).
 goal_tag(stress_relief, relaxing).
@@ -164,8 +146,6 @@ goal_tag(workout_boost, cardio_peak_performance).
 goal_tag(workout_boost, cadence_lock).
 goal_tag(study_focus, deep_focus).
 goal_tag(pre_sleep, sleep_induction).
-goal_tag(recovery, post_workout_recovery).
-goal_tag(commute_energy, active_commute).
 
 duration_fit(stress_relief, D)  :- D >= 240, !.
 duration_fit(study_focus, D)    :- D >= 240, !.
